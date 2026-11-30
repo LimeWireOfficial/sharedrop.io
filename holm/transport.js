@@ -3,16 +3,17 @@ export function transport(session) {
   const sockets = new Set();
   let stopped = false;
   const scope = 'sd2:' + session.scope + ':';
+  const storage = () => (session.signedIn ? localStorage : sessionStorage);
   const get = (k) => {
     try {
-      return localStorage.getItem(scope + k);
+      return storage().getItem(scope + k);
     } catch {
       return null;
     }
   };
   const set = (k, v) => {
     try {
-      localStorage.setItem(scope + k, v);
+      storage().setItem(scope + k, v);
     } catch {
       /* memory-only device */
     }
@@ -82,6 +83,10 @@ export function transport(session) {
             this.ticket = r.ticket;
             this.peer = r.peer;
             if (this.dead || stopped) return;
+            if (!session.signedIn) {
+              void this.refresh(true);
+              return;
+            }
             const ws = new WebSocket(
               (location.protocol === 'https:' ? 'wss:' : 'ws:') + '//' + location.host + '/_ws'
             );
@@ -117,6 +122,7 @@ export function transport(session) {
               }
             };
           } else if (this.ticket) {
+            if (m.type === 'pair-create' || m.type === 'pair-join') this.pairingUntil = Date.now() + 60000;
             const r = await post(m, this.ticket);
             for (const e of r.events || []) this.emit(e);
           }
@@ -146,7 +152,11 @@ export function transport(session) {
         for (const rid of this.asks) if (!pending.has(rid)) this.emit({ type: 'pair-request-gone', rid });
         for (const a of r.pending) if (!this.asks.has(a.rid)) this.emit({ type: 'pair-request', ...a });
         this.asks = pending;
-        this.timer = setTimeout(() => this.refresh(false), 4500);
+        for (const event of r.events || []) this.emit(event);
+        // Idle guests need no low-latency inbox until a code exchange or a peer is online.
+        const activeGuest =
+          !session.signedIn && (r.peers.length || pending.size || this.pairingUntil > Date.now());
+        this.timer = setTimeout(() => this.refresh(false), activeGuest ? 1100 : 4500);
       } catch {
         this.close();
       }
@@ -181,6 +191,7 @@ export function transport(session) {
     socket: () => new Port(),
     shutdown,
     scope,
+    storage,
     get stopped() {
       return stopped;
     },

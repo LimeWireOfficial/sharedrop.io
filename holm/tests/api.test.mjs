@@ -29,7 +29,7 @@ const offer = (to) => ({
   to,
   data: { t: 'offer', tid: 'sample', rd: 0, count: 1, total: 3, files: [{ n: 'sample.txt', s: 3 }] },
 });
-test('guests, CSRF, account switches and unrecognized routes are refused', async () => {
+test('stale member sessions, CSRF, account switches and unrecognized routes are refused', async () => {
   const f = fixture(),
     url = 'https://test.invalid/api/device';
   const post = (owner, scope, origin, body = '{}') =>
@@ -48,15 +48,25 @@ test('guests, CSRF, account switches and unrecognized routes are refused', async
   assert.equal((await f.handle(new Request('https://test.invalid/api/main.js'), 'a')).status, 404);
   for (const member of [null, 'a']) {
     for (const path of ['join', 'presence', 'signal', 'leave']) {
-      assert.equal((await f.handle(new Request(`https://test.invalid/api/${path}`, { method: 'POST' }), member)).status, 404);
+      assert.equal(
+        (await f.handle(new Request(`https://test.invalid/api/${path}`, { method: 'POST' }), member)).status,
+        404
+      );
     }
-    assert.equal((await f.handle(new Request('https://test.invalid/rooms/' + randomUUID()), member)).status, 404);
+    assert.equal(
+      (await f.handle(new Request('https://test.invalid/rooms/' + randomUUID()), member)).status,
+      404
+    );
   }
   assert.equal(f.tables.size, 0);
 });
 test('older start bookmarks return to the root with only a supported language', async () => {
   const f = fixture();
-  for (const [query, want] of [['', '/'], ['?lang=fr', '/?lang=fr'], ['?lang=nope&next=elsewhere', '/']]) {
+  for (const [query, want] of [
+    ['', '/'],
+    ['?lang=fr', '/?lang=fr'],
+    ['?lang=nope&next=elsewhere', '/'],
+  ]) {
     const r = await f.handle(new Request('https://test.invalid/start' + query), null);
     assert.equal(r.status, 302);
     assert.equal(r.headers.get('location'), want);

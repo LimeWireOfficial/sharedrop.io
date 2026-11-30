@@ -34,15 +34,9 @@ export default {
           )}">Account</a><button type="button" id="sd-signout">Sign out</button>`
         : `<a href="${esc(authURL(h.auth.getLoginURL(back), url, '/auth/login'))}">Sign in</a>`;
       let html = h.private
-        .read(member ? 'room.html' : 'guest.html')
+        .read('room.html')
         .replace('<!--account-actions-->', () => who)
-        .replace('<!--guest-login-->', () =>
-          member
-            ? ''
-            : `<a class="sd-login" href="${esc(
-                authURL(h.auth.getLoginURL(back), url, '/auth/login')
-              )}">Sign in to ShareDrop</a>`
-        )
+        .replace('class="sd-visitor"', member ? 'class="sd-member"' : 'class="sd-guest"')
         .replace('lang="en" dir="ltr"', `lang="${lang}" dir="${lang === 'ar' ? 'rtl' : 'ltr'}"`);
       return new Response(html, {
         headers: {
@@ -57,7 +51,8 @@ export default {
     if (req.method !== (p === '/api/session' ? 'GET' : 'POST'))
       return json({ error: 'Method not allowed' }, 405);
     const m = h.auth.getMember();
-    if (!m) return json({ signedIn: false }, 401);
+    const scope = m?.id ?? 'guest';
+    if (p === '/api/session' && !m) return json({ signedIn: false, scope });
     if (p === '/api/session')
       return json({
         signedIn: true,
@@ -65,7 +60,9 @@ export default {
         picture: m.picture || null,
         logoutURL: authURL(h.auth.getLogoutURL(), url, '/auth/logout'),
       });
-    if (req.headers.get('Origin') !== url.origin || req.headers.get('X-SD-Account') !== m.id)
+    if (!m && req.headers.get('X-SD-Account') !== 'guest')
+      return json({ error: 'Member session ended' }, 401);
+    if (req.headers.get('Origin') !== url.origin || req.headers.get('X-SD-Account') !== scope)
       return json({ error: 'Session changed' }, 403);
     if (req.headers.get('Content-Type')?.split(';')[0] !== 'application/json')
       return json({ error: 'JSON required' }, 415);
@@ -80,7 +77,7 @@ export default {
     }
     if (!body || typeof body !== 'object' || Array.isArray(body))
       return json({ error: 'Invalid request' }, 400);
-    const result = command(env, m.id, req.headers.get('X-SD-Ticket'), body);
+    const result = command(env, m?.id ?? null, req.headers.get('X-SD-Ticket'), body);
     return json(result.body, result.status || 200);
   },
 };

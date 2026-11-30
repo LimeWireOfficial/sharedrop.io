@@ -1,3 +1,4 @@
+import { MAIL, enqueue, drain } from './guest-mail.js';
 import { wire } from './wire.js';
 // Server-owned device IDs are public to contacts. Device credentials, per-connection tickets,
 // member IDs and random private inbox names never appear in the roster or file offers.
@@ -8,6 +9,7 @@ const D = 'sddevices',
 const DAY = 86400000,
   LEASE = 60000,
   LIFE = 30 * DAY,
+  GUEST_LIFE = 20 * 60000,
   CODE = 30000;
 const uuid = (v) =>
   typeof v === 'string' && /^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/.test(v);
@@ -60,33 +62,41 @@ function codeNumber() {
 function roster(tx, m, now) {
   const rows = new Map(),
     linked = [];
-  for (const p of tx.find(D, { owner: m.owner, ready: true, until: { $gt: now } }, { limit: 32 }))
-    if (p.peer !== m.peer) rows.set(p.peer, card(p));
+  if (!m.guest)
+    for (const p of tx.find(D, { owner: m.owner, ready: true, until: { $gt: now } }, { limit: 32 }))
+      if (!p.guest && p.peer !== m.peer) rows.set(p.peer, card(p));
   for (const l of tx.find(L, { ...incident(m.peer), expires: { $gt: now } }, { limit: 20 })) {
     const p = tx.findOne(D, { peer: l.lo === m.peer ? l.hi : l.lo });
     if (!p) continue;
+    const ttl = m.guest || p.guest ? GUEST_LIFE : LIFE;
     let expiry = l.expires;
     if (online(p, now)) {
       rows.set(p.peer, card(p, l.key));
-      if (expiry < now + LIFE - DAY) {
-        expiry = now + LIFE;
+      if (expiry < now + ttl * 0.95) {
+        expiry = now + ttl;
         update(tx, L, l, { expires: expiry });
       }
     }
-    linked.push({ k: l.key, n: p.name, s: expiry - LIFE });
+    linked.push({ k: l.key, n: p.name, s: expiry - ttl });
   }
   return { peers: [...rows.values()], linked };
 }
 export function transact(tx, owner, ticket, b, now = Date.now()) {
+  // A null principal is selected only by the HTTP handler, never by the request body.
+  const guest = owner === null;
+  const group = guest ? { guest: true } : { owner };
+  const ttl = guest ? GUEST_LIFE : LIFE;
   if (b.type === 'hello') {
     if (!uuid(b.device) || !label(b.name) || !platforms.includes(b.platform))
       return fail(400, 'Invalid device');
-    for (const t of [D, L, A, B]) tx.delete(t, { expires: { $lte: now } });
-    if (!budget(tx, owner, 'opens', now, 40, 60000)) return fail(429, 'Try again later');
-    const old = tx.findOne(D, { owner, secret: b.device });
-    if (!old && (tx.count(D, { owner }) >= 32 || tx.count(D, {}) >= 2048)) return fail(429, 'Device limit');
+    if (guest && !budget(tx, '$guest-pool', 'opens', now, 40, 60000)) return fail(429, 'Guest service busy');
+    for (const t of [D, L, A, B, MAIL]) tx.delete(t, { expires: { $lte: now } });
+    if (!guest && !budget(tx, owner, 'opens', now, 40, 60000)) return fail(429, 'Try again later');
+    const old = tx.findOne(D, { ...group, secret: b.device });
+    if (!old && (tx.count(D, group) >= (guest ? 96 : 32) || tx.count(D, {}) >= 2048))
+      return fail(429, 'Device limit');
     const d = {
-      owner,
+      ...(guest ? { guest: true } : { owner }),
       secret: b.device,
       peer: old?.peer || id(),
       name: b.name,
@@ -95,45 +105,51 @@ export function transact(tx, owner, ticket, b, now = Date.now()) {
       inbox: id(),
       ready: false,
       until: now + LEASE,
-      expires: now + LIFE,
+      expires: now + ttl,
       code: '',
       codeUntil: 0,
     };
+    if (old?.guest) tx.delete(MAIL, { inbox: old.inbox });
     if (old) update(tx, D, old, d);
     else tx.insert(D, d);
     return {
       ticket: d.ticket,
       peer: d.peer,
-      channel: channel(d),
-      grant: d,
-      ...(old?.inbox ? { revoke: old } : {}),
+      ...(guest ? {} : { channel: channel(d), grant: d, ...(old ? { revoke: old } : {}) }),
     };
   }
   if (!uuid(ticket)) return fail(403, 'Missing device ticket');
-  const m = tx.findOne(D, { owner, ticket, until: { $gt: now } });
-  if (!m) return fail(410, 'Session expired');
+  const m = tx.findOne(D, { ...group, ticket, until: { $gt: now } });
+  if (!m || !!m.guest !== guest) return fail(410, 'Session expired');
+  const actor = guest ? '$guest:' + m.peer : owner;
   const messages = [];
   function notify(dest, event) {
-    if (online(dest, now)) messages.push({ channel: channel(dest), event });
+    if (!online(dest, now)) return false;
+    if (dest.guest) return enqueue(tx, dest, event, now);
+    messages.push({ channel: channel(dest), event });
+    return true;
   }
   if (b.type === 'leave') {
     update(tx, D, m, { ticket: '', ready: false, until: 0, code: '', codeUntil: 0 });
     tx.delete(A, { $or: [{ src: m.peer }, { dst: m.peer }] });
-    return { revoke: m, events: [] };
+    if (guest) tx.delete(MAIL, { inbox: m.inbox });
+    return guest ? reply() : { revoke: m, events: [] };
   }
   if (b.type === 'presence') {
-    if (!budget(tx, owner, 'presence', now, 200, 60000)) return fail(429, 'Slow down');
-    update(tx, D, m, { ready: true, until: now + LEASE, expires: now + LIFE });
+    if (!budget(tx, actor, 'presence', now, guest ? 90 : 200, 60000)) return fail(429, 'Slow down');
+    if (!m.ready || m.until < now + LEASE - 10000)
+      update(tx, D, m, { ready: true, until: now + LEASE, expires: now + ttl });
     const asks = tx.find(A, { dst: m.peer, dstTicket: ticket, expires: { $gt: now } }, { limit: 5 });
     const pending = [];
     for (const a of asks) {
       const src = tx.findOne(D, { peer: a.src, ticket: a.srcTicket });
       if (online(src, now)) pending.push({ rid: a.rid, peer: card(src) });
     }
-    return { grant: m, ...roster(tx, m, now), pending };
+    const list = roster(tx, m, now);
+    return { ...list, pending, ...(guest ? { events: drain(tx, m, list.peers, now) } : { grant: m }) };
   }
   if (!m.ready) return fail(409, 'Subscribe before sending');
-  if (!budget(tx, owner, 'commands', now, 300, 10000)) return fail(429, 'Slow down');
+  if (!budget(tx, actor, 'commands', now, guest ? 100 : 300, 10000)) return fail(429, 'Slow down');
   if (b.type === 'rename') {
     if (!label(b.name)) return fail(400, 'Invalid device name');
     update(tx, D, m, { name: b.name });
@@ -163,7 +179,11 @@ export function transact(tx, owner, ticket, b, now = Date.now()) {
     return { messages, events: [] };
   }
   if (b.type === 'pair-join') {
-    if (!budget(tx, owner, 'guesses', now, 6, 60000)) return pairError('rate_limited');
+    if (
+      !budget(tx, actor, 'guesses', now, 6, 60000) ||
+      (guest && !budget(tx, '$guest-pool', 'guesses', now, 24, 60000))
+    )
+      return pairError('rate_limited');
     if (typeof b.code !== 'string' || !/^\d{6}$/.test(b.code)) return pairError('invalid');
     const d = tx.findOne(D, { code: b.code, codeUntil: { $gt: now } });
     if (!online(d, now)) return pairError('invalid');
@@ -205,8 +225,9 @@ export function transact(tx, owner, ticket, b, now = Date.now()) {
       return { messages, ...pairError('busy') };
     }
     const key = old?.key || pairKey();
-    if (old) update(tx, L, old, { expires: now + LIFE });
-    else tx.insert(L, { ...e, key, expires: now + LIFE });
+    const expires = now + (guest || d.guest ? GUEST_LIFE : LIFE);
+    if (old) update(tx, L, old, { expires });
+    else tx.insert(L, { ...e, key, expires });
     notify(d, { type: 'paired', key, peer: card(m, key) });
     return { messages, events: [{ type: 'paired', key, peer: card(d, key) }] };
   }
@@ -219,11 +240,12 @@ export function transact(tx, owner, ticket, b, now = Date.now()) {
     if (!uuid(b.to) || b.to === m.peer) return fail(400, 'Invalid destination');
     const d = tx.findOne(D, { peer: b.to });
     const l = tx.findOne(L, { ...edge(m.peer, b.to), expires: { $gt: now } });
-    if (!online(d, now) || (!l && d.owner !== owner))
+    if (!online(d, now) || (!l && (guest || d.guest || d.owner !== owner)))
       return reply({ type: 'error', error: 'peer_unavailable', to: b.to });
     const data = wire(b.data);
     if (!data) return fail(400, 'Invalid signal');
-    notify(d, { type: 'signal', from: m.peer, data, sender: card(m, l?.key) });
+    if (!notify(d, { type: 'signal', from: m.peer, data, sender: card(m, l?.key) }))
+      return reply({ type: 'error', error: 'peer_unavailable', to: b.to });
     return { messages, events: [] };
   }
   return fail(400, 'Unknown message');
@@ -237,6 +259,7 @@ export function command(env, owner, ticket, body) {
   // Explicit response projection: no storage rows, secrets or recipients' channels.
   if (r.status) return { status: r.status, body: { error: r.error } };
   if (r.ticket) return { body: { ticket: r.ticket, peer: r.peer, channel: r.channel } };
-  if (r.peers) return { body: { peers: r.peers, linked: r.linked, pending: r.pending } };
+  if (r.peers)
+    return { body: { peers: r.peers, linked: r.linked, pending: r.pending, events: r.events || [] } };
   return { body: { events: r.events || [] } };
 }

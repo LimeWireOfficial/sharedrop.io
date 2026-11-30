@@ -38,7 +38,7 @@ try {
     .slice(orig.indexOf('<main class="l-content">'), orig.indexOf('</main>') + 7)
     .replace(/<div class="main_content">[\s\S]*?<\/div>/, '<div class="main_content"></div>');
   const langs = ['en', 'ar', 'bn', 'es', 'fr', 'id', 'ja', 'pt', 'th', 'tr', 'zh'];
-  const page = (member, body) =>
+  const page = (body) =>
     `<!doctype html><html lang="en" dir="ltr" class="lw-p2p-fx"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>ShareDrop</title><link rel="icon" href="/img/icon.svg">${langs
       .map((l) => `<link rel="alternate" hreflang="${l}" href="/?lang=${l}">`)
       .join('')}${[
@@ -51,17 +51,8 @@ try {
       .map((s) => `<link rel="stylesheet" href="${s}">`)
       .join(
         ''
-      )}<script defer src="/js/lw_lang_picker.js"></script><script type="module" src="/js/boot.js"></script></head><body id="upload-drag-drop" class="${
-      member ? 'sd-member' : 'sd-guest'
-    }">${nav}${body}<p hidden id="sd-status" role="alert"></p></body></html>`;
-  await put('api/room.html', page(true, main + (await read('holm/guide.html'))));
-  await put(
-    'api/guest.html',
-    page(
-      false,
-      '<main class="sd-gate"><h1>Send files between devices</h1><p>Sign in to find your devices or connect another browser with a code. Files go directly between browsers when the recipient accepts.</p><!--guest-login--></main>'
-    )
-  );
+      )}<script defer src="/js/lw_lang_picker.js"></script><script type="module" src="/js/boot.js"></script></head><body id="upload-drag-drop" class="sd-visitor">${nav}${body}<p hidden id="sd-status" role="alert"></p></body></html>`;
+  await put('api/room.html', page(main + (await read('holm/guide.html'))));
   await put('web/js/sharedrop-holm.js', adapt(await read('js/lw_p2p.js')));
   const base = (await read('assets/sharedrop-17e18ac98324c95fe84676641d0faa0c.css'))
     .replace(/@font-face\s*\{[^}]*\}/g, '')
@@ -80,9 +71,10 @@ try {
   ])
     await copy(file, 'web/' + file);
   for (const file of ['transport.js', 'boot.js']) await copy('holm/' + file, 'web/js/' + file);
-  for (const file of ['main.js', 'signaling.js', 'wire.js']) await copy('holm/api/' + file, 'api/' + file);
+  for (const file of ['main.js', 'signaling.js', 'wire.js', 'guest-mail.js'])
+    await copy('holm/api/' + file, 'api/' + file);
   await copy('holm/account.svg', 'web/img/account.svg');
-  // No public index: the root handler selects guest or member HTML using the Holm session.
+  // No public index: the root handler renders the account menu for the current visitor.
   await copy('holm/holm.css', 'web/css/holm.css');
   await copy('holm/holm.json', 'holm.json');
   await copy('LICENSE', 'web/notices/ShareDrop.txt');

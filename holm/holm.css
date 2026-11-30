@@ -63,31 +63,6 @@
 .sd-menu :is(a, button):hover {
   background: #eef6ef;
 }
-.sd-gate {
-  min-height: 100svh;
-  display: grid;
-  align-content: center;
-  justify-items: center;
-  gap: 15px;
-  text-align: center;
-  padding: 28px;
-  color: #233e2b;
-  font: 16px/1.5 Arial;
-}
-.sd-gate h1 {
-  font-size: 32px;
-  line-height: 1.15;
-}
-.sd-login {
-  color: white;
-  background: #00763c;
-  border-radius: 8px;
-  padding: 12px 24px;
-  font-weight: 600;
-}
-.sd-gate p {
-  max-width: 42ch;
-}
 #sd-status {
   position: fixed;
   z-index: 2147483647;

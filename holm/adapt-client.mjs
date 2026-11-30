@@ -24,6 +24,8 @@ export function adapt(s) {
   );
   one('if (retryTimer) return;', 'if (window.ShareDropHolm.stopped || retryTimer) return;');
   for (const k of ['lwP2pPairs', 'lwP2pName']) one(`= '${k}';`, `= window.ShareDropHolm.scope + '${k}';`);
+  for (const op of ['getItem', 'setItem', 'removeItem'])
+    one(`localStorage.${op}(`, `window.ShareDropHolm.storage().${op}(`);
   block('const SUPPORT_LANGS =', 'const SITE_NAME =');
   block('const ga =', 'const ADJECTIVES =', 'const ga = () => {};\nconst report = () => {};\n');
   block("  const alt = el('div', 'lw-p2p-alt');", 'let stageGeo =', '}\n');
@@ -43,7 +45,7 @@ export function adapt(s) {
   // The client includes translations for cloud-only hints. Never display a non-existent fallback.
   one(
     '  let text = (LW_P2P_I18N[lang] || {})',
-    `  const holmHints = {hint_searching:'Open ShareDrop on your other signed-in device, or connect with a code.',hint_empty:'No devices yet. Connect with a code to link another browser.',hint_offline:'Not connected. Retrying…',hint_no_webrtc:'Open ShareDrop in a browser with WebRTC support.',folders_by_link:'Choose files inside the folder to send them.',warn_big_send:'Large files may exceed the receiving device’s memory.',warn_big_recv:'Large files may exceed this device’s memory.',slow_connect:'Still connecting. Some VPNs and networks block direct transfers.',fail_storage_recv:'This device ran out of memory. Try a smaller file.'};
+    `  const holmHints = {pair_ask_note:'{platform}. Link only if you recognize this device.',pair_ttl_note:'Guest links expire after 20 minutes of inactivity; member links after 30 days.',hint_searching:'Open ShareDrop on the other device and connect with a code.',hint_empty:'No devices yet. Connect with a code to link another browser.',hint_offline:'Not connected. Retrying…',hint_no_webrtc:'Open ShareDrop in a browser with WebRTC support.',folders_by_link:'Choose files inside the folder to send them.',warn_big_send:'Large files may exceed the receiving device’s memory.',warn_big_recv:'Large files may exceed this device’s memory.',slow_connect:'Still connecting. Some VPNs and networks block direct transfers.',fail_storage_recv:'This device ran out of memory. Try a smaller file.'};
   let text = holmHints[key] || (LW_P2P_I18N[lang] || {})`
   );
   // Device IDs in Holm survive reconnects. Never resume a transfer to a name lookalike.

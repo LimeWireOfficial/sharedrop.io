@@ -1,17 +1,18 @@
 {
   "name": "sharedrop",
   "title": "ShareDrop",
-  "description": "Direct browser-to-browser file transfer with Holm sign-in and confirmed pairing.",
+  "description": "Direct browser-to-browser file transfer with optional sign-in and confirmed pairing.",
   "themeColor": "#00934a",
   "connectedAgents": false,
   "ds": {
     "indexes": {
-      "sddevices": ["owner", "secret", "peer", "ticket", "code", "expires"],
+      "sddevices": ["owner", "guest", "secret", "peer", "ticket", "code", "expires"],
+      "sdguestmail": ["inbox", "expires"],
       "sdlinks": ["lo", "hi", "key", "expires"],
       "sdrequests": ["rid", "src", "dst", "expires"],
       "sdbudgets": ["owner", "expires"]
     },
-    "search": { "exclude": ["leases", "sddevices", "sdlinks", "sdrequests", "sdbudgets"] }
+    "search": { "exclude": ["leases", "sddevices", "sdlinks", "sdrequests", "sdbudgets", "sdguestmail"] }
   },
   "web": {
     "headers": [

@@ -5,7 +5,6 @@
 <script>!function(){var w=window;w.dataLayer=w.dataLayer||[];function g(){w.dataLayer.push(arguments)}var R=["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LI","LT","LU","MT","NL","NO","PL","PT","RO","SK","SI","ES","SE","IS","GB","CH"],Y={ad_storage:"granted",ad_user_data:"granted",ad_personalization:"granted",analytics_storage:"granted"};g("consent","default",{ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied",analytics_storage:"denied",region:R,wait_for_update:2000});g("consent","default",Y);g("set","ads_data_redaction",!0);var t=Date.now();function v(x){return x?"granted":"denied"}function A(){if(typeof w.__tcfapi!=="function"){if(Date.now()-t<1e4)setTimeout(A,100);return}try{w.__tcfapi("addEventListener",2,function(d,ok){if(!ok||!d||(d.eventStatus!=="tcloaded"&&d.eventStatus!=="useractioncomplete"))return;if(d.gdprApplies===!1)return g("consent","update",Y);var c=d.purpose&&d.purpose.consents||{},s=!!c[1];g("consent","update",{ad_storage:v(s),ad_user_data:v(s&&c[7]),ad_personalization:v(s&&c[3]&&c[4]),analytics_storage:v(s&&(c[8]||c[9]))});if(s&&(c[8]||c[9])&&!P&&S()){P=1;g("event","page_view")}})}catch(e){}}var P=0;function S(){try{return w.performance.getEntriesByType("resource").some(function(e){return/\/g\/collect\?.*en=page_view/.test(e.name)})}catch(e){return!1}}A()}();</script>
 
 <meta charset="utf-8" />
-<meta http-equiv="X-UA-Compatible" content="IE=edge" />
 <title>ShareDrop — Send Files to Any Device, Any Network, No App</title>
 <meta
       name="description"
@@ -37,7 +36,7 @@
       rel="stylesheet"
       href="/assets/sharedrop-17e18ac98324c95fe84676641d0faa0c.css?v=4dcc9376b8"
     />
-<link rel="stylesheet" href="/css/style.css?v=06c78e9597">
+<link rel="stylesheet" href="/css/style.css?v=6d6d288fa5">
 <link rel="stylesheet" href="/css/lw_p2p.css?v=4da13870f7">
 <link rel="stylesheet" href="/css/lw_skin.css?v=40b720558e">
 <script>
@@ -179,7 +178,7 @@ addEventListener("load",function(){if(!window.lwP2p)d.classList.remove("lw-p2p-f
 
 <script defer src="/js/jquery-3.7.1.min.js?v=fc9a93dd24"></script>
 <script src="/js/lw_upload.js?v=ae4dd5be15" type="module"></script>
-<script src="/js/scripts.js?v=18d28bf53c" type="module"></script>
+<script src="/js/scripts.js?v=e88296314d" type="module"></script>
 <script src="/js/lw_p2p.js?v=970ecb359c" type="module"></script>
 
 	
@@ -208,7 +207,7 @@ addEventListener("load",function(){if(!window.lwP2p)d.classList.remove("lw-p2p-f
 	</div>
 
 <div class="user you">
-    <div id="ember5" class="peer ember-view">
+    <div class="peer">
       <div class="avatar"> <img class="gravatar" src="/img/icon.svg" alt="This device"> </div>
       <div class="user-info">
         <div class="user-label">You</div>
@@ -226,65 +225,6 @@ addEventListener("load",function(){if(!window.lwP2p)d.classList.remove("lw-p2p-f
   </svg>
 </main>
 
-<div style="display: none" id="ember6" class="ember-view"><div class="modal-overlay" data-ember-action="" data-ember-action-7="7"></div>
-<div class="modal-body">
-    <h2 class="logo"><span>ShareDrop</span></h2>
-  <h3>What is it?</h3>
-  <p>
-    ShareDrop sends files from one device to another, straight from the browser. Open this page on
-    both devices: on the same Wi-Fi they see each other right away. Click or tap the other device,
-    pick files, and they go across directly. Nothing is installed, nobody signs up, and the files
-    are not uploaded anywhere.
-  </p>
-
-  <h3>How to use it?</h3>
-  <h4>Devices on the same Wi-Fi</h4>
-  <p>
-    Open ShareDrop on both. The other device appears around you. Drop files onto it, or click it
-    and pick files. The other side accepts, and the transfer starts.
-  </p>
-
-  <h4>Different networks, mobile data, a VPN</h4>
-  <p>
-    Press <b>Connect with a code</b> on one device and type the 6 digits on the other, or scan the
-    QR code with the phone camera. The two stay linked in this browser for next time.
-  </p>
-
-  <h4>Someone who is not nearby</h4>
-  <p>
-    Press <b>Share a Link</b> to upload files to LimeWire and get a share link. This is the only
-    option that puts your files on a server, and it happens only when you choose it.
-  </p>
-
-  <h3>Limits</h3>
-  <p>
-    Direct transfer has no size limit set by us; in practice phones handle about 500 MB per batch
-    and computers a few gigabytes, because the browser holds the file in memory. Share links follow
-    the LimeWire plans: up to 10 GB per transfer without an account, links kept for 3 days. The
-    table is on the
-    <a href="https://limewire.com/pricing?utm_source=sharedrop.io&amp;utm_medium=satellite&amp;utm_campaign=pricing&amp;utm_content=/&amp;referrer=lj66prqm1u" target="_blank" rel="noopener">LimeWire pricing page</a>.
-  </p>
-
-  <h3>Privacy</h3>
-  <p>
-    A direct transfer is encrypted from browser to browser. Our server only introduces the two
-    devices to each other and never sees the files. A share link is a different thing: the file is
-    stored by LimeWire and anyone holding the link can open it, so send the link only to the person
-    it is meant for.
-  </p>
-
-  <h3>Feedback</h3>
-  <p>Something not working, or an idea how to improve it? <a href="https://limewire.com/support?site=sharedrop_io" target="_blank" rel="noopener noreferrer">Send it to LimeWire support</a>.</p>
-
-  <div class="actions">
-    <button type="button" class="toggler" data-ember-action="" data-ember-action-8="8">Got it!</button>
-    <p class="note">ShareDrop is part of LimeWire.</p>
-  </div>
-
-</div>
-</div>
-	
-<!---->
 
 
 <footer class="l-footer">
@@ -294,10 +234,6 @@ addEventListener("load",function(){if(!window.lwP2p)d.classList.remove("lw-p2p-f
   <p class="about"><a class="blog-link" href="/write-for-us">Write for Us</a></p>
   <p class="about"><a class="blog-link" href="https://limewire.com/pricing?utm_source=sharedrop.io&amp;utm_medium=satellite&amp;utm_campaign=pricing&amp;utm_content=/&amp;referrer=lj66prqm1u" target="_blank" rel="noopener">LimeWire Pricing</a></p>
   <p class="about lw-foot-legal"><a class="blog-link" href="/privacy/">Privacy Policy</a> · <a class="blog-link" href="https://limewire.com/terms" target="_blank" rel="noopener">Terms of Use</a> · <a class="blog-link" href="https://limewire.com/dmca" target="_blank" rel="noopener">Report abuse</a> · <a class="blog-link" href="https://github.com/LimeWireOfficial/sharedrop.io" target="_blank" rel="noopener">Source code</a></p>
-  <div class="logos">
-    <div class="left"></div>
-    <div class="right">  </div>
-  </div>
 </footer>
 
 <style>
@@ -419,6 +355,11 @@ addEventListener("load",function(){if(!window.lwP2p)d.classList.remove("lw-p2p-f
 {
   "@context": "https://schema.org",
   "@type": "FAQPage",
+  "@id": "https://sharedrop.io/#faq",
+  "inLanguage": "en",
+  "isPartOf": {
+    "@id": "https://sharedrop.io/#website"
+  },
   "mainEntity": [
     {
       "@type": "Question",

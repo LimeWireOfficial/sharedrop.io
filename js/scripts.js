@@ -33,14 +33,6 @@ $('body').on('drop', function(e) {
 	$('body').find('.drag_drop_area').hide();
 });
 
-$('body').on('click', '.toggler', function(event) {
-	
-	event.preventDefault();
-	
-	$('body').find('.ember-view').toggle();
-		
-});
-
 document.addEventListener("DOMContentLoaded", function() {
 	
 	setTimeout(function(){

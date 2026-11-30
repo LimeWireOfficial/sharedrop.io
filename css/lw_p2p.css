@@ -210,9 +210,7 @@ a.lw-p2p-btn { display: inline-block; text-decoration: none; text-align: center;
 	box-sizing: border-box;
 	width: calc(340px + var(--lw-cards-pad) * 2);
 	max-width: calc(100vw - 32px + var(--lw-cards-pad) * 2);
-	max-height: calc(100vh - 140px - var(--lw-ad-bottom, 0px) + var(--lw-cards-pad) * 2);
-	
-	margin-bottom: var(--lw-ad-bottom, 0px);
+	max-height: calc(100vh - 140px + var(--lw-cards-pad) * 2);
 	padding: var(--lw-cards-pad);
 	overflow-y: auto;
 	display: flex;
@@ -509,7 +507,7 @@ html.lw-p2p-fx .l-content {
 	height: 100dvh;
 	min-height: 520px;
 	margin-top: 0;
-	padding: 64px 0 calc(var(--lw-foot-h, 66px) + 4px + var(--lw-ad-bottom, 0px));
+	padding: 64px 0 calc(var(--lw-foot-h, 66px) + 4px);
 }
 html.lw-p2p-fx.lw_promo_on .l-content {
 	height: calc(100vh - var(--lw-promo-h, 0px));
@@ -696,7 +694,7 @@ html.lw-p2p-fx .lw-p2p-alt .or_upload_folder:after { display: none; }
 		max-height: calc(50dvh + var(--lw-cards-pad) * 2);
 	}
 	html.lw-p2p-fx.lw-p2p-carded .l-content {
-		padding-bottom: calc(var(--lw-foot-h, 66px) + 8px + var(--lw-ad-bottom, 0px) + min(var(--lw-cards-h, 0px), 50vh));
+		padding-bottom: calc(var(--lw-foot-h, 66px) + 8px + min(var(--lw-cards-h, 0px), 50vh));
 	}
 	html.lw-p2p-fx.lw-p2p-carded .lw-p2p-alt { display: none; }
 }

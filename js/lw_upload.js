@@ -384,6 +384,32 @@ const lwShowLinkReady = (claimLink) => {
   try { if (typeof gtag === 'function') gtag('event', 'link_ready', { auto_open: 0 }); } catch (e) {   }
 };
 
+
+
+
+let lwRelay = null;
+const lwRelayShareLink = () => {
+  const relay = lwRelay;
+  lwRelay = null;
+  if (!relay) return;
+  const hand = (url) => document.dispatchEvent(new CustomEvent('lw:share-link', { detail: { url, relay } }));
+  Promise.resolve()
+    .then(() => sharingBucketUpload.getSharingLink('lj66prqm1u', { lwQuiet: true }))
+    .then((shareLink) => {
+      if (!shareLink) throw new Error('no share link');
+      const url = new URL(shareLink);
+      url.searchParams.set('utm_source', 'sharedrop.io');
+      url.searchParams.set('utm_medium', 'satellite');
+      url.searchParams.set('utm_campaign', 'p2p_link');
+      url.searchParams.set('utm_content', location.pathname);
+      hand(url.href);
+    })
+    .catch((error) => {
+      console.error('getSharingLink failed', error);
+      hand('');
+    });
+};
+
 const uploadFilesInput = document.querySelector('#select-files-input');
 const uploadFolderInput = document.querySelector('#upload-folder');
 const uploadDragDrop = document.querySelector('#upload-drag-drop');
@@ -411,6 +437,7 @@ const getUploadEntryHtml = (uploadEntry) => {
 const sharingBucketUpload = new Upload({
   apiBaseUrl: lwApiBaseUrl,
   linkBaseUrl: isStaging ? lwAppBaseUrl : lwLinkBase,
+  shareLinkBaseUrl: lwAppBaseUrl,
   sharingBucketName: (files) => {
     return files[0].name;
   },
@@ -460,7 +487,7 @@ const sharingBucketUpload = new Upload({
 
       $('body').find('.lw_redirect_dialog span').text(lwT('redirect', 'Redirecting you to LimeWire ...'));
 
-      sharingBucketUpload.getClaimLink('lj66prqm1u', true).then(lwShowLinkReady);
+      sharingBucketUpload.getClaimLink('lj66prqm1u', true).then(lwShowLinkReady).finally(lwRelayShareLink);
     }
   }
 });
@@ -469,6 +496,9 @@ const sharingBucketUpload = new Upload({
 
 uploadFilesInput.addEventListener('change', (event) => {
   const { target } = event;
+  
+  lwRelay = window.lwP2pRelay || null;
+  window.lwP2pRelay = null;
 
     $('body').find('.lw_modal').addClass('initializing').fadeIn();
 	
@@ -486,6 +516,7 @@ uploadFilesInput.addEventListener('change', (event) => {
 
 uploadFolderInput.addEventListener('change', (event) => {
   const { target } = event;
+  lwRelay = null;
   if (sharingBucketUpload.canUploadAllFiles(target.files)) {
     sharingBucketUpload.addEntries(target.files);
   }
@@ -574,7 +605,8 @@ uploadDragDrop.addEventListener('drop', async (event) => {
     if (typeof sharingBucketUpload[method] !== 'function') return;
     const original = sharingBucketUpload[method].bind(sharingBucketUpload);
     sharingBucketUpload[method] = (...args) => {
-      track('upload_completed', {});
+      
+      if (!(args[1] && args[1].lwQuiet)) track('upload_completed', {});
       return original(...args);
     };
   });

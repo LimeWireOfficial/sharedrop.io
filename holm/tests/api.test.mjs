@@ -46,8 +46,21 @@ test('guests, CSRF, account switches and unrecognized routes are refused', async
   assert.equal((await post('a', 'b', 'https://test.invalid')).status, 403);
   assert.equal((await post('a', 'a', 'https://test.invalid', 'x'.repeat(33000))).status, 413);
   assert.equal((await f.handle(new Request('https://test.invalid/api/main.js'), 'a')).status, 404);
-  assert.equal((await f.handle(new Request('https://test.invalid/rooms/' + randomUUID()), null)).status, 410);
+  for (const member of [null, 'a']) {
+    for (const path of ['join', 'presence', 'signal', 'leave']) {
+      assert.equal((await f.handle(new Request(`https://test.invalid/api/${path}`, { method: 'POST' }), member)).status, 404);
+    }
+    assert.equal((await f.handle(new Request('https://test.invalid/rooms/' + randomUUID()), member)).status, 404);
+  }
   assert.equal(f.tables.size, 0);
+});
+test('older start bookmarks return to the root with only a supported language', async () => {
+  const f = fixture();
+  for (const [query, want] of [['', '/'], ['?lang=fr', '/?lang=fr'], ['?lang=nope&next=elsewhere', '/']]) {
+    const r = await f.handle(new Request('https://test.invalid/start' + query), null);
+    assert.equal(r.status, 302);
+    assert.equal(r.headers.get('location'), want);
+  }
 });
 test('roster is account-scoped; directed signaling needs a live contact; no ticket or inbox in public cards', () => {
   const w = world(),

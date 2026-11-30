@@ -1,2 +1,0 @@
-# These upstream assets are served byte-for-byte to Classic clients during cutover.
-holm/legacy/avatars/*.svg -text -whitespace

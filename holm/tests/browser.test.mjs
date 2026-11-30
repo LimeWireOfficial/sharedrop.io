@@ -112,15 +112,17 @@ test(
           }
           if (u.pathname === '/auth/login') {
             const back = u.searchParams.get('redirect');
-            assert.equal(back, '/start');
+            assert.equal(back, '/');
             signed = true;
             return r.fulfill({
               contentType: 'text/html',
-              body: '<a href="/start">Finish fixture sign-in</a>',
+              body: '<a href="/">Finish fixture sign-in</a>',
             });
           }
-          if (u.pathname === '/auth/account')
-            return r.fulfill({ contentType: 'text/html', body: '<a href="/start">Back to ShareDrop</a>' });
+          if (u.pathname === '/auth/account') {
+            assert.equal(u.searchParams.get('redirect'), '/');
+            return r.fulfill({ contentType: 'text/html', body: '<a href="/">Back to ShareDrop</a>' });
+          }
           if (u.pathname === '/auth/logout') {
             assert.equal(req.method(), 'POST');
             assert.equal(f.ds.count('sddevices', { owner, ready: true }), 0);
@@ -137,10 +139,8 @@ test(
             traffic.push(body.data?.t || body.type);
             assert.ok((req.postData()?.length || 0) <= 32768);
           }
-          const response =
-            u.pathname === '/'
-              ? await publicWeb.fetch(request)
-              : await f.handle(request, signed ? owner : null, assets);
+          const staticRoot = u.pathname === '/' ? await publicWeb.fetch(request) : null;
+          const response = staticRoot?.ok ? staticRoot : await f.handle(request, signed ? owner : null, assets);
           while (f.sent.length) {
             const e = f.sent.shift();
             broker
@@ -177,6 +177,7 @@ test(
       await a.locator('.lw-p2p-qr svg').waitFor();
       const url = await qrURL(a);
       assert.equal(url.origin, origin);
+      assert.equal(url.pathname, '/');
       assert.equal(url.hash, '#pair=' + (await code(a)));
       await shot(a, 'desktop-code');
       await b.goto(url.href);

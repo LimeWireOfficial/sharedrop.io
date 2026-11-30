@@ -1,4 +1,4 @@
-import { readFile, readdir, mkdir, writeFile, copyFile, rename, rm, mkdtemp, access } from 'node:fs/promises';
+import { readFile, mkdir, writeFile, copyFile, rename, rm, mkdtemp, access } from 'node:fs/promises';
 import { resolve, join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { adapt } from './adapt-client.mjs';
@@ -40,9 +40,9 @@ try {
   const langs = ['en', 'ar', 'bn', 'es', 'fr', 'id', 'ja', 'pt', 'th', 'tr', 'zh'];
   const page = (member, body) =>
     `<!doctype html><html lang="en" dir="ltr" class="lw-p2p-fx"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>ShareDrop</title><link rel="icon" href="/img/icon.svg">${langs
-      .map((l) => `<link rel="alternate" hreflang="${l}" href="/start?lang=${l}">`)
+      .map((l) => `<link rel="alternate" hreflang="${l}" href="/?lang=${l}">`)
       .join('')}${[
-      '/assets/classic.css',
+      '/assets/base.css',
       '/css/style.css',
       '/css/lw_p2p.css',
       '/css/lw_skin.css',
@@ -66,7 +66,7 @@ try {
   const base = (await read('assets/sharedrop-17e18ac98324c95fe84676641d0faa0c.css'))
     .replace(/@font-face\s*\{[^}]*\}/g, '')
     .replace('https://sharedrop.io/images/select-arrow.svg', '/img/arrow.svg');
-  await put('web/assets/classic.css', base);
+  await put('web/assets/base.css', base);
   for (const file of [
     'css/style.css',
     'css/lw_p2p.css',
@@ -79,16 +79,10 @@ try {
     'assets/images/github.svg',
   ])
     await copy(file, 'web/' + file);
-  for (const file of ['transport.js', 'boot.js', 'entry.js']) await copy('holm/' + file, 'web/js/' + file);
-  for (const name of await readdir(join(root, 'holm/legacy/avatars'))) {
-    if (!/^\d{1,3}\.svg$/.test(name)) throw Error('Unexpected legacy asset');
-    await copy('holm/legacy/avatars/' + name, 'web/assets/images/avatars/' + name);
-  }
-  await copy('holm/notices/Classic-MIT.txt', 'web/notices/Classic.txt');
-  for (const file of ['main.js', 'signaling.js', 'wire.js', 'classic-drain.js'])
-    await copy('holm/api/' + file, 'api/' + file);
+  for (const file of ['transport.js', 'boot.js']) await copy('holm/' + file, 'web/js/' + file);
+  for (const file of ['main.js', 'signaling.js', 'wire.js']) await copy('holm/api/' + file, 'api/' + file);
   await copy('holm/account.svg', 'web/img/account.svg');
-  await copy('holm/entry.html', 'web/index.html');
+  // No public index: the root handler selects guest or member HTML using the Holm session.
   await copy('holm/holm.css', 'web/css/holm.css');
   await copy('holm/holm.json', 'holm.json');
   await copy('LICENSE', 'web/notices/ShareDrop.txt');

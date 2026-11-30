@@ -1,4 +1,3 @@
-import classic from './classic-drain.js';
 import { command } from './signaling.js';
 const langs = ['en', 'ar', 'bn', 'es', 'fr', 'id', 'ja', 'pt', 'th', 'tr', 'zh'];
 const headers = {
@@ -24,8 +23,10 @@ export default {
       url = new URL(req.url),
       p = url.pathname;
     const lang = langs.includes(url.searchParams.get('lang')) ? url.searchParams.get('lang') : 'en';
-    const back = '/start' + (lang === 'en' ? '' : '?lang=' + lang);
-    if ((p === '/start' || p === '/') && req.method === 'GET') {
+    const back = '/' + (lang === 'en' ? '' : '?lang=' + lang);
+    if (p === '/start' && req.method === 'GET')
+      return new Response(null, { status: 302, headers: { ...headers, Location: back } });
+    if (p === '/' && req.method === 'GET') {
       const member = h.auth.getMember();
       const who = member
         ? `<a href="${esc(
@@ -51,20 +52,6 @@ export default {
         },
       });
     }
-    if (/^\/rooms\/[a-f\d-]{36}$/.test(p))
-      return new Response(
-        '<!doctype html><meta charset="utf-8"><title>Room invitations have changed</title><p>This Classic room link has retired. <a href="/">Open ShareDrop</a> on both devices and choose Connect with a code.</p>',
-        {
-          status: 410,
-          headers: {
-            ...headers,
-            'Content-Type': 'text/html; charset=utf-8',
-            'Content-Security-Policy': "default-src 'none'; base-uri 'none'; frame-ancestors 'none'",
-          },
-        }
-      );
-    if (['/api/join', '/api/presence', '/api/signal', '/api/leave'].includes(p))
-      return classic.fetch(req, env);
     if (!p.startsWith('/api/')) return h.web.fetch(req);
     if (!['/api/session', '/api/device'].includes(p)) return json({ error: 'Not found' }, 404);
     if (req.method !== (p === '/api/session' ? 'GET' : 'POST'))

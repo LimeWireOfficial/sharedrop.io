@@ -404,10 +404,6 @@ html.lw-p2p-hold, html.lw-p2p-hold body { overflow: hidden; }
 		top: auto;
 		bottom: 70px;
 	}
-	
-	body .lw-seo {
-		top: max(100vh, 810px);
-	}
 	.lw-p2p-bar { margin-top: 14px; padding: 0 16px; max-width: none; font-size: 13px; }
 	.lw-p2p-cards { left: calc(12px - var(--lw-cards-pad)); right: calc(12px - var(--lw-cards-pad)); width: auto; max-width: none; bottom: calc(60px - var(--lw-cards-pad)); }
 	.lw-p2p-pair-show { flex-direction: column; text-align: center; }
@@ -541,8 +537,6 @@ html.lw-p2p-fx body .main_content {
 	background: none;
 	z-index: auto;
 }
-
-html.lw-p2p-fx body .lw-seo { position: relative; top: auto; }
 
 .lw-p2p-stage {
 	position: relative;

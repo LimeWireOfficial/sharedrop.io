@@ -541,7 +541,8 @@ html.lw-p2p-fx body .main_content {
 	background: none;
 	z-index: auto;
 }
-html.lw-p2p-fx body .lw-seo { top: max(100vh, 520px); }
+
+html.lw-p2p-fx body .lw-seo { position: relative; top: auto; }
 
 .lw-p2p-stage {
 	position: relative;
@@ -684,7 +685,6 @@ html.lw-p2p-fx .lw-p2p-alt .or_upload_folder:after { display: none; }
 	
 	html.lw-p2p-fx .l-content { height: 100vh; height: 100svh; }
 	html.lw-p2p-fx.lw_promo_on .l-content { height: calc(100vh - 60px); height: calc(100svh - 60px); }
-	html.lw-p2p-fx body .lw-seo { top: max(100vh, 520px); top: max(100svh, 520px); }
 	html.lw-p2p-fx .lw-p2p-hint { font-size: 14px; margin-bottom: 8px; }
 	html.lw-p2p-fx .lw-p2p-me { margin-top: 6px; }
 	.lw-p2p-alt { margin-top: 10px; padding: 10px 10px 10px 14px; gap: 10px; }

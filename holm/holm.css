@@ -109,6 +109,8 @@
 }
 .l-header .navbar .logo {
   pointer-events: none;
+  background-image: url('/assets/images/sharedrop.svg');
+  background-size: min(100%, 161px) auto;
 }
 @media (max-width: 420px) {
   .l-header .navbar .logo {

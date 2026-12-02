@@ -1,5 +1,5 @@
 // Narrow socket-like seam for the upstream signaling protocol. Bytes still travel on its RTCDataChannel.
-export function transport(session) {
+export function transport(session, onSessionError) {
   const sockets = new Set();
   let stopped = false;
   const scope = 'sd2:' + session.scope + ':';
@@ -30,6 +30,9 @@ export function transport(session) {
       const res = await fetch('/api/device', {
         method: 'POST',
         mode: 'same-origin',
+        // Some browsers send Origin: null on a POST under the page's no-referrer
+        // policy. Send only the origin, only to this host (redirects are refused).
+        referrerPolicy: 'strict-origin',
         credentials: 'same-origin',
         cache: 'no-store',
         redirect: 'error',
@@ -45,7 +48,7 @@ export function transport(session) {
       if (!res.ok) {
         if ((res.status === 401 || res.status === 403) && !stopped) {
           void shutdown();
-          location.reload();
+          onSessionError?.();
         }
         throw Error('Device request failed: ' + res.status);
       }

@@ -30,11 +30,12 @@ async function boot() {
   if (!res.ok) throw Error();
   const s = await res.json();
   if (typeof s.signedIn !== 'boolean' || typeof s.scope !== 'string') throw Error();
+  const sessionError = () => status('ShareDrop could not verify this session. Reload the page to try again.');
   if (s.signedIn !== Boolean(logout)) {
-    location.reload();
+    sessionError();
     return;
   }
-  const port = (window.ShareDropHolm = transport(s));
+  const port = (window.ShareDropHolm = transport(s, sessionError));
   if (s.signedIn) {
     // A member never inherits this tab's previous guest credential or pair list.
     try {

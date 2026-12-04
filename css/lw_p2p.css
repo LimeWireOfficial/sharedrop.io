@@ -548,6 +548,8 @@ html.lw-p2p-fx body .main_content {
 	pointer-events: none;
 	overflow: hidden;
 }
+
+html.lw-p2p-fx main { background: url(/img/stage-glow.webp) center 64px / min(1100px, 100%) 390px no-repeat; }
 .lw-p2p-ping {
 	position: absolute;
 	left: var(--lw-cx, 50%);

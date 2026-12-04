@@ -88,3 +88,35 @@
 
   window.lwOrigin = term;
 })();
+
+
+
+(function () {
+  'use strict';
+  var CSS = '#cmpbox .cmplink,#cmpbox .cmpmorelink{color:#1d6f73!important;text-decoration:underline!important}' +
+    '#cmpbox .cmpmorelink{font-size:13px!important;display:inline-block!important;min-height:24px!important;line-height:24px!important;padding:0 4px!important}' +
+    '#cmpbox .cmpboxbtnyes{background-color:#1d6f73!important}' +
+    '#cmpbox #cmpbntyestxt,#cmpbox #cmpbntcustomtxt,#cmpbox #cmpbntsavetxt{font-size:14px!important;line-height:1.3!important}' +
+    '#cmpbox #cmpbntcustomtxt,#cmpbox #cmpbntsavetxt{color:#595959!important}' +
+    '#cmpbox .cmplangicon{display:none!important}';
+  function add(r) {
+    if (r.getElementById('lw-cmp-a11y')) return;
+    var s = document.createElement('style');
+    s.id = 'lw-cmp-a11y';
+    s.textContent = CSS;
+    r.appendChild(s);
+  }
+  function patch(w) {
+    var r = w && w.shadowRoot;
+    if (!r) return false;
+    add(r);
+    new MutationObserver(function () { add(r); }).observe(r, { childList: true });
+    return true;
+  }
+  if (!window.MutationObserver) return;
+  var mo = new MutationObserver(function () {
+    if (patch(document.getElementById('cmpwrapper'))) mo.disconnect();
+  });
+  mo.observe(document.documentElement, { childList: true, subtree: true });
+  setTimeout(function () { mo.disconnect(); }, 30000);
+})();

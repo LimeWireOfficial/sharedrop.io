@@ -5119,11 +5119,8 @@ const gotLink = (from, data) => {
   const card = el('div', 'lw-p2p-card lw-p2p-closable');
   card.dataset.state = 'done';
   card.appendChild(el('p', 'lw-p2p-title', t('link_got_title', { name: peer.name })));
-  const count = Number(data.count);
-  const total = Number(data.total);
-  if (count > 0 && total >= 0) card.appendChild(el('p', 'lw-p2p-note', summary(count, total)));
-  card.appendChild(el('p', 'lw-p2p-note', t('link_any_network') + ' ' + t('later_ttl')));
-  const actions = el('div', 'lw-p2p-actions');
+  
+  const actions = el('div', 'lw-p2p-actions lw-p2p-actions-top');
   const open = el('a', 'lw-p2p-btn', t('link_open'));
   open.href = url;
   open.target = '_blank';
@@ -5131,6 +5128,10 @@ const gotLink = (from, data) => {
   open.addEventListener('click', () => ga('p2p_link_open'));
   actions.appendChild(open);
   card.appendChild(actions);
+  const count = Number(data.count);
+  const total = Number(data.total);
+  if (count > 0 && total >= 0) card.appendChild(el('p', 'lw-p2p-note', summary(count, total)));
+  card.appendChild(el('p', 'lw-p2p-note', t('link_any_network') + ' ' + t('later_ttl')));
   const x = button('lw-p2p-x', '', () => card.remove());
   x.setAttribute('aria-label', t('close'));
   x.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';

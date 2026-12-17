@@ -31,7 +31,7 @@ html.lw-p2p-fx .lw-p2p-ping { border-width: 1px; border-color: rgba(0, 147, 74, 
 	box-shadow: 0 0 43px rgba(0, 0, 0, .15);
 	font-weight: 600;
 }
-.lw-p2p-pairbtn.lw-p2p-attention { border-color: #00934a; }
+.lw-p2p-pairbtn.lw-p2p-attention { border-color: #008744; }
 
 .lw-p2p-alt {
 	border-radius: 16px;
@@ -89,7 +89,8 @@ body .lw-seo .lw-end a { color: inherit; text-decoration: underline; text-underl
 @media screen and (max-width: 480px) {
 	html.lw-p2p-fx .lw-p2p-alt {
 		display: grid;
-		grid-template-columns: 1fr auto;
+		
+		grid-template-columns: minmax(96px, 1fr) auto;
 		grid-template-areas: "title btn" "folder btn" "legal legal";
 		align-items: center;
 		column-gap: 12px;
@@ -100,6 +101,8 @@ body .lw-seo .lw-end a { color: inherit; text-decoration: underline; text-underl
 	.lw-p2p-alt-text { grid-area: title; }
 	.lw-p2p-alt-text span { display: none; }
 	html.lw-p2p-fx .lw-p2p-alt .upload_main { grid-area: btn; }
+	html.lw-p2p-fx .lw-p2p-alt .upload_main,
+	html.lw-p2p-fx .lw-p2p-alt .upload_main .um_label { white-space: normal; text-align: center; }
 	html.lw-p2p-fx .lw-p2p-alt .or_upload_folder { grid-area: folder; justify-self: start; }
 	.lw-p2p-legal { grid-area: legal; margin-top: 2px; }
 }

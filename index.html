@@ -142,12 +142,12 @@ addEventListener("load",function(){if(!window.lwP2p)d.classList.remove("lw-p2p-f
 		<input type="file" id="select-files-input" multiple>
 		<input type="file" id="upload-folder" webkitdirectory directory multiple>
 
-	<label class="upload_main" for="select-files-input">
+	<label data-track="upload.pick-select-files-input" class="upload_main" for="select-files-input">
 		   <span class="um_label"><span>Share a Link</span><span class="click_here">Upload files</span></span>
           <span class="um_lines um_line1"><span class="um_line11 um_line111 um_line1111"></span></span>
        </label>
 
-       <label class="or_upload_folder" for="upload-folder">Upload a folder</label>
+       <label data-track="upload.pick-upload-folder" class="or_upload_folder" for="upload-folder">Upload a folder</label>
 
 	</div>
 
@@ -175,10 +175,10 @@ addEventListener("load",function(){if(!window.lwP2p)d.classList.remove("lw-p2p-f
 <footer class="l-footer">
   <p class="about">Send files to nearby devices directly,
     or <b>upload and share a link</b>.</p>
-  <p class="about"><a class="blog-link" href="/blog/">Read the blog</a></p>
-  <p class="about"><a class="blog-link" href="/write-for-us">Write for Us</a></p>
-  <p class="about"><a class="blog-link" href="https://limewire.com/pricing" target="_blank" rel="noopener">LimeWire Pricing</a></p>
-  <p class="about lw-foot-legal"><a class="blog-link" href="/privacy/">Privacy Policy</a> · <a class="blog-link" href="https://limewire.com/terms" target="_blank" rel="noopener">Terms of Use</a> · DMCA: <a class="blog-link" href="mailto:dmca@sharedrop.io">dmca@sharedrop.io</a> · <a class="blog-link" href="https://github.com/LimeWireOfficial/sharedrop.io" target="_blank" rel="noopener">Source code</a></p>
+  <p class="about"><a data-track="footer.blog" class="blog-link" href="/blog/">Read the blog</a></p>
+  <p class="about"><a data-track="footer.write-for-us" class="blog-link" href="/write-for-us">Write for Us</a></p>
+  <p class="about"><a data-track="footer.limewire-pricing" class="blog-link" href="https://limewire.com/pricing" target="_blank" rel="noopener">LimeWire Pricing</a></p>
+  <p class="about lw-foot-legal"><a data-track="footer.privacy" class="blog-link" href="/privacy/">Privacy Policy</a> · <a data-track="footer.limewire-terms" class="blog-link" href="https://limewire.com/terms" target="_blank" rel="noopener">Terms of Use</a> · DMCA: <a data-track="footer.email" class="blog-link" href="mailto:dmca@sharedrop.io">dmca@sharedrop.io</a> · <a data-track="footer.ext-github" class="blog-link" href="https://github.com/LimeWireOfficial/sharedrop.io" target="_blank" rel="noopener">Source code</a></p>
 </footer>
 
 <section class="lw-seo">
@@ -188,7 +188,7 @@ addEventListener("load",function(){if(!window.lwP2p)d.classList.remove("lw-p2p-f
   <h2>Share files online with anyone, on any network, straight from the browser</h2>
   <p>ShareDrop connects two browsers and moves files between them directly. Side by side on the same Wi-Fi, the devices simply appear on each other's screen. Apart, with a phone on mobile data and a laptop on the office network, you link them once with a QR code or a 6-digit code, and the files still go from device to device without being stored on a server.</p>
   <p>Nothing is installed and nobody signs up. When the other person cannot be online at the same time, ShareDrop turns the same files into a link made by
-    <a href="https://limewire.com/" target="_blank" rel="noopener">LimeWire</a>,
+    <a data-track="seo.limewire-home" href="https://limewire.com/" target="_blank" rel="noopener">LimeWire</a>,
     but only when you ask for it.</p>
 
   <h2>Three ways to reach the other device</h2>
@@ -198,13 +198,13 @@ addEventListener("load",function(){if(!window.lwP2p)d.classList.remove("lw-p2p-f
     <tr><td>On the same Wi-Fi</td><td>Open sharedrop.io on both</td><td>The devices appear on each other's screen in a second or two</td></tr>
     <tr><td>On another network, a VPN or mobile data</td><td>Press Connect with a code, then scan the QR code or type the 6 digits</td><td>The devices are linked and find each other from any network for 30 days</td></tr>
     <tr><td>Not online right now</td><td>Press Share a Link</td><td>The files are uploaded to LimeWire: up to 4 GB and 3 days without an account</td></tr>
-    <tr class="lw-big-rule"><td>Transfers over 4 GB</td><td colspan="2">downloaded once if sent for free; <a href="https://limewire.com/pricing" target="_blank" rel="noopener">Pro / Pro+</a>: no one-download rule</td></tr>
-    <tr class="lw-paid-recipient"><td>Links that hit their limits</td><td colspan="2">wait for the reset — or skip it with Pro; <a href="https://limewire.com/pricing" target="_blank" rel="noopener">Pro / Pro+</a>: skip the limit, download now</td></tr>
+    <tr class="lw-big-rule"><td>Transfers over 4 GB</td><td colspan="2">downloaded once if sent for free; <a data-track="seo.limewire-pricing" href="https://limewire.com/pricing" target="_blank" rel="noopener">Pro / Pro+</a>: no one-download rule</td></tr>
+    <tr class="lw-paid-recipient"><td>Links that hit their limits</td><td colspan="2">wait for the reset — or skip it with Pro; <a data-track="seo.limewire-pricing-2" href="https://limewire.com/pricing" target="_blank" rel="noopener">Pro / Pro+</a>: skip the limit, download now</td></tr>
     </tbody>
   </table>
   <p>
     Paid LimeWire plans raise link storage and daily traffic and are listed on the
-    <a href="https://limewire.com/pricing" target="_blank" rel="noopener">LimeWire pricing page</a>.
+    <a data-track="seo.limewire-pricing-3" href="https://limewire.com/pricing" target="_blank" rel="noopener">LimeWire pricing page</a>.
   </p>
 
   <h2>Link once, find each other from anywhere</h2>
@@ -234,10 +234,10 @@ addEventListener("load",function(){if(!window.lwP2p)d.classList.remove("lw-p2p-f
   <p>Send it as a share link: the file is uploaded and anyone with the link downloads it within 3 days. Without an account a link takes up to 4 GB; a free LimeWire account raises that to 20 GB and 7 days.</p>
 
   <h3>How do I move files from one PC to another without a USB stick?</h3>
-  <p>Open sharedrop.io on both computers on the same Wi-Fi or office network and drag the files onto the other one: they land in its Downloads folder, between any Windows, Mac, Linux or Chromebook. On our test setup 1 GB took about 11 seconds. Steps in <a href="/pc-to-pc/">PC to PC file transfer</a>.</p>
+  <p>Open sharedrop.io on both computers on the same Wi-Fi or office network and drag the files onto the other one: they land in its Downloads folder, between any Windows, Mac, Linux or Chromebook. On our test setup 1 GB took about 11 seconds. Steps in <a data-track="faq.pc-to-pc" href="/pc-to-pc/">PC to PC file transfer</a>.</p>
 
   <h3>What is the difference between ShareDrop, PairDrop and LocalSend?</h3>
-  <p>ShareDrop and PairDrop run in the browser with nothing to install; when a direct connection fails, PairDrop can pass files through its relay server, while ShareDrop never relays and tells you so. LocalSend is an app for every device and works without internet. Limits checked on each site are in <a href="/sharedrop-alternatives/">ShareDrop alternatives compared</a>.</p>
+  <p>ShareDrop and PairDrop run in the browser with nothing to install; when a direct connection fails, PairDrop can pass files through its relay server, while ShareDrop never relays and tells you so. LocalSend is an app for every device and works without internet. Limits checked on each site are in <a data-track="faq.sharedrop-alternatives" href="/sharedrop-alternatives/">ShareDrop alternatives compared</a>.</p>
   </div>
 
   <h2>Questions about ShareDrop</h2>
@@ -258,7 +258,7 @@ addEventListener("load",function(){if(!window.lwP2p)d.classList.remove("lw-p2p-f
   <p>ShareDrop waits for the other device. Open the page on it again and the transfer continues from where it stopped. If the other device does not come back, send the files as a link.</p>
 
   <h3>How big a file can I send?</h3>
-  <p>Directly, about 500 MB at a time to a phone and a few gigabytes to a computer: the receiving browser has to hold the file in memory. Bigger files are safer as a share link, up to 4 GB without an account and much more on paid plans. <strong class="lw-big-rule">Transfers over 4 GB sent without an account or from a free account can be downloaded once: the first recipient gets them, and anyone after that can download them with <a href="https://limewire.com/pricing" target="_blank" rel="noopener">LimeWire Pro / Pro+</a>; transfers sent from <a href="https://limewire.com/pricing" target="_blank" rel="noopener">LimeWire Pro / Pro+</a> do not have this rule.</strong> <strong class="lw-paid-recipient">If a link someone sent you hits its daily download limit or the sender's sharing limit, you don't have to wait: with <a href="https://limewire.com/pricing" target="_blank" rel="noopener">LimeWire Pro / Pro+</a> you skip the limit and download right away. Only the total a single link may hand out applies to everyone.</strong></p>
+  <p>Directly, about 500 MB at a time to a phone and a few gigabytes to a computer: the receiving browser has to hold the file in memory. Bigger files are safer as a share link, up to 4 GB without an account and much more on paid plans. <strong class="lw-big-rule">Transfers over 4 GB sent without an account or from a free account can be downloaded once: the first recipient gets them, and anyone after that can download them with <a data-track="seo.limewire-pricing-4" href="https://limewire.com/pricing" target="_blank" rel="noopener">LimeWire Pro / Pro+</a>; transfers sent from <a data-track="seo.limewire-pricing-5" href="https://limewire.com/pricing" target="_blank" rel="noopener">LimeWire Pro / Pro+</a> do not have this rule.</strong> <strong class="lw-paid-recipient">If a link someone sent you hits its daily download limit or the sender's sharing limit, you don't have to wait: with <a data-track="seo.limewire-pricing-6" href="https://limewire.com/pricing" target="_blank" rel="noopener">LimeWire Pro / Pro+</a> you skip the limit and download right away. Only the total a single link may hand out applies to everyone.</strong></p>
 
   <h3>Do I need to install anything or sign up?</h3>
   <p>No. Open sharedrop.io in Safari, Chrome, Edge or Firefox on a phone, tablet or computer. An account only matters for share links: a free account raises the limits, and paid plans keep files longer.</p>
@@ -273,16 +273,16 @@ addEventListener("load",function(){if(!window.lwP2p)d.classList.remove("lw-p2p-f
   <h2>Guides for your devices</h2>
   <p>The same ShareDrop, explained for the pair of devices you have in hand.</p>
   <ul>
-    <li><a href="/phone-to-pc/">Phone to PC file transfer, wireless</a></li>
-    <li><a href="/iphone-to-android/">iPhone to Android file transfer</a></li>
-    <li><a href="/airdrop-for-android/">AirDrop alternative for Android</a></li>
-    <li><a href="/airdrop-for-windows/">AirDrop alternative for Windows PC</a></li>
-    <li><a href="/pc-to-pc/">PC to PC and laptop to laptop</a></li>
-    <li><a href="/sharedrop-alternatives/">ShareDrop alternatives compared</a></li>
-    <li><a href="/localsend-alternative/">LocalSend alternative in the browser</a></li>
-    <li><a href="/send-anywhere-alternative/">Send Anywhere alternative</a></li>
-    <li><a href="/share-folder/">Share a whole folder</a></li>
-    <li><a href="/scan-qr-code/">Connect a phone with the QR code</a></li>
+    <li><a data-track="intent.phone-to-pc" href="/phone-to-pc/">Phone to PC file transfer, wireless</a></li>
+    <li><a data-track="intent.iphone-to-android" href="/iphone-to-android/">iPhone to Android file transfer</a></li>
+    <li><a data-track="intent.airdrop-for-android" href="/airdrop-for-android/">AirDrop alternative for Android</a></li>
+    <li><a data-track="intent.airdrop-for-windows" href="/airdrop-for-windows/">AirDrop alternative for Windows PC</a></li>
+    <li><a data-track="intent.pc-to-pc" href="/pc-to-pc/">PC to PC and laptop to laptop</a></li>
+    <li><a data-track="intent.sharedrop-alternatives" href="/sharedrop-alternatives/">ShareDrop alternatives compared</a></li>
+    <li><a data-track="intent.localsend-alternative" href="/localsend-alternative/">LocalSend alternative in the browser</a></li>
+    <li><a data-track="intent.send-anywhere-alternative" href="/send-anywhere-alternative/">Send Anywhere alternative</a></li>
+    <li><a data-track="intent.share-folder" href="/share-folder/">Share a whole folder</a></li>
+    <li><a data-track="intent.scan-qr-code" href="/scan-qr-code/">Connect a phone with the QR code</a></li>
   </ul>
 </section>
 
@@ -290,19 +290,19 @@ addEventListener("load",function(){if(!window.lwP2p)d.classList.remove("lw-p2p-f
   <h2>Fix the file, not just the transfer</h2>
   <p>A link does its job the moment the other person can actually use what arrives. If the format is wrong or the file is too heavy, fix it first — these tools run in the browser on LimeWire, free and without an account.</p>
   <ul>
-    <li><a href="https://limewire.com/tools/compress-pdf" target="_blank" rel="noopener">Compress a PDF</a> — smaller file, same document.</li>
-    <li><a href="https://limewire.com/tools/pdf-to-word" target="_blank" rel="noopener">PDF to Word</a> — hand over text the other side can edit.</li>
-    <li><a href="https://limewire.com/tools/excel-to-pdf" target="_blank" rel="noopener">Excel to PDF</a> — a spreadsheet nobody can accidentally change.</li>
-    <li><a href="https://limewire.com/tools/image-to-pdf" target="_blank" rel="noopener">Images to PDF</a> — one document instead of a folder of photos.</li>
+    <li><a data-track="tools.limewire-tools-compress-pdf" href="https://limewire.com/tools/compress-pdf" target="_blank" rel="noopener">Compress a PDF</a> — smaller file, same document.</li>
+    <li><a data-track="tools.limewire-tools-pdf-to-word" href="https://limewire.com/tools/pdf-to-word" target="_blank" rel="noopener">PDF to Word</a> — hand over text the other side can edit.</li>
+    <li><a data-track="tools.limewire-tools-excel-to-pdf" href="https://limewire.com/tools/excel-to-pdf" target="_blank" rel="noopener">Excel to PDF</a> — a spreadsheet nobody can accidentally change.</li>
+    <li><a data-track="tools.limewire-tools-image-to-pdf" href="https://limewire.com/tools/image-to-pdf" target="_blank" rel="noopener">Images to PDF</a> — one document instead of a folder of photos.</li>
   </ul>
 </section>
 
   <p class="lw-note">
     ShareDrop is part of LimeWire.
-    <a href="/blog/">Blog</a> ·
-    <a href="/write-for-us">Write for us</a> ·
-    <a href="https://limewire.com/pricing" target="_blank" rel="noopener">Pricing</a> ·
-    <a href="https://limewire.com/support?site=sharedrop_io" target="_blank" rel="noopener noreferrer">Support</a>
+    <a data-track="seo.blog" href="/blog/">Blog</a> ·
+    <a data-track="seo.write-for-us" href="/write-for-us">Write for us</a> ·
+    <a data-track="seo.limewire-pricing-7" href="https://limewire.com/pricing" target="_blank" rel="noopener">Pricing</a> ·
+    <a data-track="seo.limewire-support" href="https://limewire.com/support?site=sharedrop_io" target="_blank" rel="noopener noreferrer">Support</a>
   </p>
 
  </div>
@@ -458,5 +458,5 @@ addEventListener("load",function(){if(!window.lwP2p)d.classList.remove("lw-p2p-f
   ]
 }
 </script>
-</body>
+<script data-lw-ui>(function(d,w){var A="home",S="a,button,[onclick],[role=button],[role=tab],[role=switch],[role=menuitem],[role=link],input[type=submit],input[type=button],input[type=reset],input[type=image],input[type=checkbox],input[type=radio],summary,label[for],[data-track]",Q=[];function f(){while(Q.length){var p=Q.shift();if(typeof w.gtag=="function")w.gtag("event","ui_click",p)}}function k(el){var v=el.getAttribute("data-track");if(v)return v;var c=(el.getAttribute("class")||"").split(/\s+/),i;for(i=0;i<c.length;i++)if(/^lw[_-]/.test(c[i]))return"js."+c[i].toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,60);if(el.id&&/^[\w-]{1,40}$/.test(el.id))return"js."+el.id.toLowerCase();return"untracked."+el.tagName.toLowerCase()}d.addEventListener("click",function(e){var t=e.target;if(!t||!t.closest||t.type=="file")return;var el=t.closest(S);if(!el||el.closest("ins.adsbygoogle,[rel~=sponsored]"))return;if(el.tagName=="LABEL"&&!el.hasAttribute("data-track")&&!(el.control&&el.control.type=="file"))return;Q.push({ui_id:k(el),ui_area:A});(w.requestIdleCallback||function(c){return setTimeout(c,1)})(f,{timeout:1500})},{capture:true,passive:true});w.addEventListener("pagehide",f)})(document,window);</script></body>
 </html>

@@ -11,7 +11,7 @@ $(document).on('dragover', 'body', function(e) {
     e.stopPropagation();
 		
 	if ($('body').find('.drag_drop_area').length < 1) {	
-		$('body').find('main').append('<div class="drag_drop_area" style="width: 100%; height: 100%; display: block; position: absolute; z-index: 999; background: rgba(0, 0, 0, .0); text-align: center; font-size: 20px; font-weight: 600; text-align: center; border: 2px dashed; padding-top: 45vh;"></div>');
+		$('body').find('.l-content').append('<div class="drag_drop_area" style="width: 100%; height: 100%; display: block; position: absolute; z-index: 999; background: rgba(0, 0, 0, .0); text-align: center; font-size: 20px; font-weight: 600; text-align: center; border: 2px dashed; padding-top: 45vh;"></div>');
 	} else {
 		$('body').find('.drag_drop_area').show();
 	}

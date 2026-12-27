@@ -4383,7 +4383,7 @@ const ICON_PHONE = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y=
 const ICON_COMPUTER = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="11" rx="1.5"/><path d="M1.5 19.5h21"/></svg>';
 const iconFor = (platform) => (isTouchPlatform(platform) ? ICON_PHONE : ICON_COMPUTER);
 
-const main = document.querySelector('main.l-content') || document.body;
+const main = document.querySelector('.l-content') || document.body;
 const column = document.querySelector('.main_content');
 const youStatus = document.querySelector('.user.you .user-ip span');
 const youLabel = document.querySelector('.user.you .user-label');
